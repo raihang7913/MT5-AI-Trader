@@ -1,0 +1,28 @@
+; saved on 2026.02.17
+; EURUSD Micro Scalping Preset (Safe Mode)
+; Capital: $10 - $100
+
+; --- Connection Settings ---
+InpServerIP=127.0.0.1
+InpServerPort=7777
+
+; --- Risk Management ---
+InpLotSize=0.01
+InpMaxOrders=1
+InpSlippage=5
+InpMaxSpread=20
+InpMaxRiskPoints=100
+; 100 points = 10 pips = $1.00 Risk (10% of $10)
+
+; --- Trailing Stop (Profit Only) ---
+InpUseBEP=true
+InpBEPTrigger=10
+InpBEPOffset=2
+InpTrailingStop=15
+InpTrailingStep=2
+; Tighter trailing for smaller moves in EU
+
+; --- Take Profit ---
+InpUseFixedTP=true
+InpFixedTP=150
+; 150 points = 15 pips = $1.50 Profit

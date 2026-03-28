@@ -1,0 +1,42 @@
+# Python Caches and Environments
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Data Files (Too large for GitHub)
+*.csv
+*.dat
+
+# AI & ML Models
+# Uncomment these if you don't want to push models to GitHub
+# (It's recommended not to push large .pt/.joblib files unless using Git LFS)
+# /mt local model/models/
+# /mt local model/rl_models/
+# *.pt
+# *.joblib
+# *.pkl
+
+# Logs, Reports & Temp Files
+logs/
+*.log
+*log.txt
+error*.txt
+sandbox_out.txt
+inspect_out*.txt
+prompt_debug.txt
+backtest_results.txt
+Untitled-*.txt
+ReportTester*.html
+
+# Compiled MetaTrader Files
+*.ex5
+*.ex4
+
+# OS generated files
+.DS_Store
+Thumbs.db

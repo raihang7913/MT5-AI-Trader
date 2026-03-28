@@ -1,0 +1,96 @@
+# Self-Learning Expert Advisor for MT5
+
+A fully self-contained, adaptive Expert Advisor that incorporates institutional trading concepts (SMC/ICT), technical analysis, price action pattern recognition, and a self-learning weight system that evolves based on live performance.
+
+## Proposed Changes
+
+### Core EA
+
+#### [NEW] [SelfLearning_EA.mq5](file:///c:/Users/Han/Desktop/project%20trade/mt5/khusus%20EA/SelfLearning_EA.mq5)
+
+A single, comprehensive MQL5 file (~1500 lines) organized into 8 integrated sub-systems:
+
+---
+
+**1. Market Structure Analysis (SMC/ICT)**
+- Break of Structure (BOS) and Change of Character (CHoCH) detection
+- Order Block identification (bullish/bearish)  
+- Fair Value Gap (FVG) detection
+- Liquidity sweep detection (equal highs/lows)
+- Supply & Demand zone tracking
+
+**2. Technical Indicator Engine**
+- Multi-timeframe EMA (8, 21, 50, 200) for trend direction
+- RSI with divergence detection
+- ATR for dynamic volatility measurement
+- MACD for momentum confirmation
+- Bollinger Bands for mean reversion signals
+- Volume analysis (relative volume)
+
+**3. Price Action Pattern Recognition**
+- Engulfing patterns (bullish/bearish)
+- Pin bars / hammer / shooting star
+- Inside bar breakouts
+- Double top/bottom detection
+
+**4. Multi-Timeframe Analysis**
+- M5 for entry precision
+- M15 for local structure
+- H1 for trend bias (macro direction)
+- H4 for institutional context
+- Confluence scoring across timeframes
+
+**5. Self-Learning / Adaptive System** ⭐
+- **Strategy Performance Tracker**: Each strategy (SMC, Indicator, Pattern) logs its own win/loss history
+- **Dynamic Weight Adjustment**: Strategies that win more get higher weight in the composite signal score. **Weights are now maintained separately for each market regime (Trending, Ranging, Volatile)** to eliminate self-learning lag.
+- **Market Regime Detection**: Classifies market as Trending, Ranging, or Volatile.- **Multi-Timeframe Trend Confirm**: H1 and H4 trends are used as **weighted scoring bonuses** rather than hard gates.
+- **Score-Based Selection**: Signal entry only occurs if the total balanced score (including H1/H4 points) exceeds the adaptive threshold.
+- **ADX Relaxation**: Momentum threshold lowered to 15 to capture early trend developments on the M5 timeframe.
+- **Persistent Memory**: Saves learned weights and performance data to CSV files in `MQL5/Files/` so learning survives restarts
+
+**6. Composite Signal Engine**
+- Each sub-system generates a score from -100 (strong sell) to +100 (strong buy)
+- Scores are weighted by the self-learning system
+- Final composite score must exceed a dynamic threshold to generate a trade
+- Minimum confluence requirement (at least 3 sub-systems must agree)
+
+**7. Risk Management**
+- Dynamic lot sizing based on account equity and ATR volatility
+- Maximum drawdown protection (auto-stop trading if equity drops below threshold)
+- Per-session risk limits
+- Maximum simultaneous positions
+- Spread filter
+- Time-of-day filter (avoid low-liquidity periods)
+
+**8. Trade Management**
+- Multi-stage take profit (partial close at TP1, trail remainder)
+- Dynamic breakeven based on ATR
+- Adaptive trailing stop (tighter in ranging, wider in trending)
+- News-time position protection
+
+**9. Live Dashboard**
+- Current market regime
+- Active strategy weights
+- Signal breakdown per sub-system
+- Account stats (win rate, profit factor, drawdown)
+- Active position details
+
+## Verification Plan
+
+### Automated Tests
+- **Compilation check**: Copy the [.mq5](file:///c:/Users/Han/Desktop/project%20trade/mt5/TestSocket.mq5) file to the MT5 `Experts` folder and compile using the MetaEditor compiler. The EA must compile with zero errors.
+  ```
+  # The user should verify compilation within MetaEditor or via command line:
+  # "C:\Program Files\MetaTrader 5\metaeditor64.exe" /compile:"path\to\SelfLearning_EA.mq5"
+  ```
+
+### Manual Verification
+1. **Attach to chart**: Load the EA on a demo account chart (XAUUSD recommended) and verify:
+   - Dashboard displays correctly with all sub-systems
+   - No runtime errors in the Experts tab
+   - Strategy weights initialize to equal values
+2. **Backtest**: Run the Strategy Tester on XAUUSD M5 with at least 3 months of data to verify:
+   - The EA opens and closes trades correctly
+   - Self-learning weights evolve over time (check CSV files in `MQL5/Files/`)
+   - Risk management limits are respected
+3. **Forward test**: Run on demo for 1-2 weeks to observe adaptive behavior

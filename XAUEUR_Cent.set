@@ -1,0 +1,13 @@
+InpLotSize=0.05
+InpMagicNum=123456
+InpSlippage=20
+InpMaxOrders=2
+InpMaxSpread=50
+InpUseBEP=true
+InpBEPTrigger=15
+InpBEPOffset=2
+InpTrailingStop=50
+InpTrailingStep=10
+InpMaxRiskPoints=1000
+InpUseFixedTP=true
+InpFixedTP=800
